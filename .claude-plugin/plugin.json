@@ -1,0 +1,12 @@
+{
+  "name": "recording-to-meeting-notes",
+  "displayName": "recording-to-meeting-notes 錄音整理成會議紀錄",
+  "description": "把錄音加上照片和簡報，整理成逐條對過逐字稿、可以分享的會議紀錄或活動紀錄，交出離線可開的 HTML 或 Markdown。",
+  "version": "1.0.0",
+  "author": { "name": "ncchen99", "url": "https://github.com/ncchen99" },
+  "homepage": "https://github.com/ncchen99/recording-to-meeting-notes",
+  "repository": "https://github.com/ncchen99/recording-to-meeting-notes",
+  "license": "MIT",
+  "keywords": ["meeting-notes", "meeting-minutes", "event-report", "transcription", "transcript", "chinese", "zh-tw"],
+  "skills": ["./"]
+}

@@ -36,7 +36,19 @@
 
 ## 安裝
 
-Claude Code：
+Claude Code 外掛，一行裝好，之後會跟著更新：
+
+```text
+/plugin install recording-to-meeting-notes --marketplace ncchen99/recording-to-meeting-notes
+```
+
+用 [skills CLI](https://skills.sh) 裝，Claude Code、Cursor、GitHub Copilot、Gemini CLI 等都能用：
+
+```bash
+npx skills add ncchen99/recording-to-meeting-notes
+```
+
+或直接 clone 到 Claude Code 的 skills 資料夾：
 
 ```bash
 git clone https://github.com/ncchen99/recording-to-meeting-notes.git ~/.claude/skills/recording-to-meeting-notes
@@ -115,6 +127,7 @@ python3 scripts/crosscheck.py transcript.json transcript-b.json --terms "Cloudfl
 | `assets/record-base.css` | 基礎樣式，組裝時自動嵌入 |
 | `scripts/` | 上面六支腳本 |
 | `examples/book-club/` | 完整範例 |
+| `.claude-plugin/` | Claude Code 外掛和 marketplace 設定 |
 
 ## 隱私
 
