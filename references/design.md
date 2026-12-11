@@ -23,12 +23,12 @@
 
 基礎樣式（`assets/record-base.css`）只是預設值。每份紀錄要有自己的 art direction，分三步：
 
-1. **選基調**：在 `<article class="ink-record" data-mood="…">` 設 `data-mood`。內建四套完整的視覺系統，亮暗兩種模式的對比都確認過：
+1. **選基調**：在 `<article class="record-page" data-mood="…">` 設 `data-mood`。內建四套完整的視覺系統，亮暗兩種模式的對比都確認過：
    - `broadsheet`：會議。清爽紙白、功能性雙色。
    - `nocturne`：訪談、Podcast。深夜對談、溫暖低光、大型引句、照片滿版。
    - `lecture`：講座。冷白講義、清楚的層級、像黑板的圖解。
    - `reading-room`：讀書會、工作坊。書頁暖色、書摘式引文。
-2. **從素材調色**：`<inkspool-style>` 第一行寫一段註解 `/* direction: 三個詞描述氣氛; colors: #色碼←取自照片裡的什麼東西 */`，接著用 `:root{…}` 和 `@media (prefers-color-scheme:dark){:root{…}}` 覆寫變數，讓紀錄跟它的照片長得像同一個世界。有照片或簡報時，從裡面取 2–3 個顏色（主色調、光線的冷暖、一個點綴色）。至少改一個非顏色的變數。
+2. **從素材調色**：`<record-style>` 第一行寫一段註解 `/* direction: 三個詞描述氣氛; colors: #色碼←取自照片裡的什麼東西 */`，接著用 `:root{…}` 和 `@media (prefers-color-scheme:dark){:root{…}}` 覆寫變數，讓紀錄跟它的照片長得像同一個世界。有照片或簡報時，從裡面取 2–3 個顏色（主色調、光線的冷暖、一個點綴色）。至少改一個非顏色的變數。
 3. **克制**：沉思型的訪談只用一個強調色，其他靠深淺和留白。強調色只拿來標重點。
 
 可以覆寫的變數：
@@ -50,7 +50,7 @@
 
 ## 基礎樣式已經處理好的
 
-不要在 `<inkspool-style>` 重寫這些，直接用：
+不要在 `<record-style>` 重寫這些，直接用：
 
 - 版心寬度、`.wide`、`.bleed`、標題層級、段落、表格、`details`／`summary`、`figure`／`figcaption`、深色模式、列印樣式、375px 手機版。
 - `<p class="meta">`：標題下的日期與參與者一行。
@@ -83,7 +83,7 @@
 - 不要 `<link>`、外部 `<script src>`、`<iframe>`、`<form>`、`<base>`、`<meta>`。不要 `on*` 屬性，事件用 `addEventListener` 綁。
 - 不載入任何外部程式庫或資源，不呼叫網路。組裝後的檔案有 CSP，`fetch` 會被擋。
 - 標題用 `h1`（只有一個）→ `h2`（章）→ `h3`。每個 `h2` 帶 `id`（英文小寫加連字號，例如 `id="cloudflare"`）。
-- 自己的 CSS 放在 `<inkspool-style>`：開頭是 direction 註解和 `:root{…}` 覆寫，其他選擇器都加 `.ink-record` 前綴。
+- 自己的 CSS 放在 `<record-style>`：開頭是 direction 註解和 `:root{…}` 覆寫，其他選擇器都加 `.record-page` 前綴。
 - 不要給 `<article>` 的直接子元素設左右 margin（用 margin-top／margin-bottom），版心置中由基礎樣式處理。
 
 ## 輸出格式
@@ -91,15 +91,15 @@
 存成 `record-work/record.fragment.html`，依序三段，前後不要有其他文字：
 
 ```html
-<inkspool-meta>
+<record-meta>
 {"title": "具體標題", "summary": "一到兩句話說這場在談什麼（120 字內）", "eventDate": "YYYY-MM-DD 或 null", "lang": "zh-Hant-TW", "genre": "meeting"}
-</inkspool-meta>
-<inkspool-style>
+</record-meta>
+<record-style>
 /* direction: 清爽、理性、校樣感; colors: #1F5F8B←簡報的藍色標題列 */
 :root{--vermilion:#1F5F8B;--vermilion-ink:#174A6C;--measure:770px}
 @media (prefers-color-scheme:dark){:root{--vermilion:#6FA8D6;--vermilion-ink:#8CBCE2}}
-</inkspool-style>
-<article class="ink-record" data-mood="broadsheet">
+</record-style>
+<article class="record-page" data-mood="broadsheet">
   <h1>讀書會網站搬到 Cloudflare，三四月書單定案</h1>
   <p class="meta">2026-03-02・方方、念誠、小安</p>
   <div class="tldr">
@@ -114,4 +114,4 @@
 </article>
 ```
 
-`<inkspool-meta>` 的 title 會成為瀏覽器分頁標題，summary 會成為分享預覽的說明。
+`<record-meta>` 的 title 會成為瀏覽器分頁標題，summary 會成為分享預覽的說明。

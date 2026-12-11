@@ -166,7 +166,7 @@ def main() -> None:
     look: list[str] = []
     info: list[str] = []
 
-    body = re.sub(r"<(style|script|inkspool-style|inkspool-meta)\b[\s\S]*?</\1>", "", src, flags=re.I)
+    body = re.sub(r"<(style|script|record-style|record-meta)\b[\s\S]*?</\1>", "", src, flags=re.I)
     m = re.search(r"<article\b[\s\S]*", body, re.I)
     if not m:
         print("要修：找不到 <article>。")
@@ -175,8 +175,8 @@ def main() -> None:
     if not re.search(r"</article>", article, re.I):
         must.append("頁面在 </article> 之前就結束了，後面的內容可能沒寫完。")
     article = re.split(r"</article>", article, flags=re.I)[0] + "</article>"
-    styles = [s for s in re.findall(r"<(?:style|inkspool-style)\b[^>]*>([\s\S]*?)</(?:style|inkspool-style)>", src, re.I)
-              if "inkspool-record base stylesheet" not in s]
+    styles = [s for s in re.findall(r"<(?:style|record-style)\b[^>]*>([\s\S]*?)</(?:style|record-style)>", src, re.I)
+              if "base stylesheet for recording-to-meeting-notes" not in s]
     record_style = "\n".join(styles)
 
     # assets

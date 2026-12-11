@@ -1,17 +1,17 @@
-<inkspool-meta>
+<record-meta>
 {"title": "讀書會網站搬到 Cloudflare，三月讀《原子習慣》", "summary": "網站三月中前上線測試版，三四月書單定案，錄音整理先用新工具試兩場，紀錄要不要公開下次投票。", "eventDate": null, "lang": "zh-Hant-TW", "genre": "meeting"}
-</inkspool-meta>
-<inkspool-style>
+</record-meta>
+<record-style>
 /* direction: 社團例會的公告欄，清楚、俐落，決議一眼看得到; colors: 墨綠呼應讀書會的書皮 */
 :root{--vermilion:#2F6B4F;--vermilion-ink:#24543E;--measure:760px}
 @media (prefers-color-scheme:dark){:root{--vermilion:#6DBE95;--vermilion-ink:#8FD0AE}}
-.ink-record .decisions{width:100%}
-.ink-record .decisions td:first-child{white-space:nowrap;color:var(--muted)}
-.ink-record .votes text{font:12px var(--sans);fill:var(--ink)}
-.ink-record .votes .bar-a{fill:var(--vermilion)}
-.ink-record .votes .bar-b{fill:var(--rule)}
-</inkspool-style>
-<article class="ink-record" data-mood="broadsheet">
+.record-page .decisions{width:100%}
+.record-page .decisions td:first-child{white-space:nowrap;color:var(--muted)}
+.record-page .votes text{font:12px var(--sans);fill:var(--ink)}
+.record-page .votes .bar-a{fill:var(--vermilion)}
+.record-page .votes .bar-b{fill:var(--rule)}
+</record-style>
+<article class="record-page" data-mood="broadsheet">
   <h1>讀書會網站搬到 Cloudflare，三月讀《原子習慣》</h1>
   <p class="meta">幹部例會・主持人、阿哲、Mia・4 分 46 秒</p>
 
@@ -89,5 +89,10 @@
   <h2 id="unsure">沒把握的地方</h2>
   <ul>
     <li>主持人的名字錄音裡沒有出現，這份紀錄寫成「主持人」。<mark class="unsure" title="錄音裡沒有人叫主持人的名字">待確認</mark></li>
+  </ul>
+
+  <h2 id="fact-notes">查證備註</h2>
+  <ul>
+    <li>阿哲提到每天約兩百個瀏覽「連免費額度的千分之一都不到」（0:00:34）。Cloudflare 官方定價頁寫 Workers 免費方案每天 10 萬次請求，兩百次約是千分之二，仍在免費額度內。來源：<a href="https://developers.cloudflare.com/workers/platform/pricing/">Cloudflare Workers Pricing</a>，2026-12-11 查詢。</li>
   </ul>
 </article>

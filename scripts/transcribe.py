@@ -191,7 +191,7 @@ def http_json(method: str, url: str, headers: dict | None = None, payload=None, 
 
 
 def multipart(fields: dict[str, str], file_field: str, path: Path, mime: str) -> tuple[bytes, str]:
-    boundary = f"----inkspool{uuid.uuid4().hex}"
+    boundary = f"----record{uuid.uuid4().hex}"
     parts: list[bytes] = []
     for k, v in fields.items():
         parts.append(f'--{boundary}\r\nContent-Disposition: form-data; name="{k}"\r\n\r\n{v}\r\n'.encode())
@@ -309,7 +309,7 @@ def gemini(audio: Path, opts) -> dict:
         "X-Goog-Upload-Header-Content-Length": str(size),
         "X-Goog-Upload-Header-Content-Type": mime,
         "Content-Type": "application/json",
-    }, json.dumps({"file": {"display_name": f"inkspool-record-{uuid.uuid4().hex[:8]}"}}).encode())
+    }, json.dumps({"file": {"display_name": f"recording-{uuid.uuid4().hex[:8]}"}}).encode())
     upload_url = {k.lower(): v for k, v in headers.items()}.get("x-goog-upload-url") or die("Gemini 沒有回傳上傳網址")
     chunk = 8 * 1024 * 1024  # multiple of 256 KiB
     info = None

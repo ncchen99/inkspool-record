@@ -6,7 +6,7 @@ term, one of them is probably wrong, so those are the places to listen to again 
 check before they go into the record.
 
   crosscheck.py record-work/transcript.json record-work/transcript-b.json \
-      --terms "墨軸,Soniox" --out record-work/crosscheck.md
+      --terms "Cloudflare,Soniox" --out record-work/crosscheck.md
 
 Output is a Markdown list, most serious first:
   - [高] 0:12:40 數字：A「三千兩百」 B「三千」 …

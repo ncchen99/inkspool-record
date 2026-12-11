@@ -5,9 +5,9 @@
       --assets record-work/assets/manifest.json --out record.html
 
 The fragment has the three blocks references/design.md asks for:
-  <inkspool-meta>{"title": …, "summary": …, "eventDate": …, "lang": "zh-Hant-TW", "genre": …}</inkspool-meta>
-  <inkspool-style> … CSS that tunes the base stylesheet … </inkspool-style>
-  <article class="ink-record" data-mood="…"> … </article>
+  <record-meta>{"title": …, "summary": …, "eventDate": …, "lang": "zh-Hant-TW", "genre": …}</record-meta>
+  <record-style> … CSS that tunes the base stylesheet … </record-style>
+  <article class="record-page" data-mood="…"> … </article>
 
 What this script does:
   - embeds assets/record-base.css (layout, components, the four moods) and the record's own style
@@ -59,26 +59,26 @@ def block(src: str, tag: str) -> str | None:
 
 
 def parse_fragment(src: str) -> tuple[dict, str, str]:
-    meta_raw = block(src, "inkspool-meta")
+    meta_raw = block(src, "record-meta")
     meta: dict = {}
     if meta_raw:
         try:
             meta = json.loads(re.sub(r"^```(?:json)?|```$", "", meta_raw.strip()).strip())
         except json.JSONDecodeError as e:
-            print(f"提醒：<inkspool-meta> 不是合法 JSON（{e}），標題改從 h1 取。", file=sys.stderr)
-    style = block(src, "inkspool-style") or ""
-    src = re.sub(r"<(inkspool-style|inkspool-meta|style)\b[\s\S]*?</\1>", "", src, flags=re.I)
+            print(f"提醒：<record-meta> 不是合法 JSON（{e}），標題改從 h1 取。", file=sys.stderr)
+    style = block(src, "record-style") or ""
+    src = re.sub(r"<(record-style|record-meta|style)\b[\s\S]*?</\1>", "", src, flags=re.I)
     m = re.search(r"<article\b[\s\S]*</article>", src, re.I)
     if not m:
         m2 = re.search(r"<article\b[\s\S]*$", src, re.I)
         if not m2:
-            sys.exit("錯誤：找不到 <article class=\"ink-record\">。")
+            sys.exit("錯誤：找不到 <article class=\"record-page\">。")
         print("提醒：<article> 沒有結尾，內容可能寫到一半就斷了。先補上 </article> 組裝，請檢查結尾。", file=sys.stderr)
         article = m2.group(0) + "\n</article>"
     else:
         article = m.group(0)
-    if 'class="ink-record' not in article and "class='ink-record" not in article:
-        article = re.sub(r"<article\b", '<article class="ink-record"', article, count=1)
+    if 'class="record-page' not in article and "class='record-page" not in article:
+        article = re.sub(r"<article\b", '<article class="record-page"', article, count=1)
     return meta, style, article
 
 
@@ -235,7 +235,7 @@ def favicon(accent: str | None) -> str:
 
 def main() -> None:
     ap = argparse.ArgumentParser(description="把設計好的紀錄片段組成單一、可離線開啟的 HTML 檔。")
-    ap.add_argument("fragment", help="record.fragment.html（含 <inkspool-meta>、<inkspool-style>、<article>）")
+    ap.add_argument("fragment", help="record.fragment.html（含 <record-meta>、<record-style>、<article>）")
     ap.add_argument("--assets", help="prepare_assets.py 產生的 manifest.json")
     ap.add_argument("--out", default="record.html")
     ap.add_argument("--no-fonts", action="store_true", help="不載入 Google Fonts，完全離線")
